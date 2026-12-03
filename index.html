@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#2b86d6" />
+    <link rel="icon" href="data:," />
+    <title>Feather Fury 3D — Slingshot Siege</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game-canvas" aria-label="Feather Fury 3D playable canvas"></canvas>
+
+      <!-- Active Gameplay HUD -->
+      <header id="hud" class="hud-layer" aria-live="polite">
+        <div class="hud-left">
+          <div class="level-pill">
+            <span id="hud-level-badge" class="level-num">LV 1</span>
+            <span id="hud-level-name" class="level-title">Sunlit Outpost</span>
+          </div>
+          <div class="target-pill" title="Remaining Pigs">
+            <span class="pig-icon" aria-hidden="true"></span>
+            <strong id="hud-pigs">3</strong>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="score-cluster">
+            <div class="score-row">
+              <strong id="hud-score">0</strong>
+              <span class="star-icons" id="hud-stars" aria-label="Stars earned">
+                <i class="star-pip" data-star="1">★</i>
+                <i class="star-pip" data-star="2">★</i>
+                <i class="star-pip" data-star="3">★</i>
+              </span>
+            </div>
+            <div class="star-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+              <div id="hud-star-fill" class="star-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-overview" class="icon-btn" type="button" title="Toggle Overview (V)">
+            <span aria-hidden="true">🔭</span>
+          </button>
+          <button id="btn-restart" class="icon-btn" type="button" title="Restart Level (R)">
+            <span aria-hidden="true">↻</span>
+          </button>
+          <button id="btn-mute" class="icon-btn" type="button" title="Toggle Sound (M)">
+            <span aria-hidden="true">🔊</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Bottom Flock Queue & Active Ability Bar -->
+      <footer id="bottom-bar" class="bottom-layer">
+        <div class="flock-tray" id="hud-flock" aria-label="Remaining birds"></div>
+        <button id="ability-pill" class="ability-pill hidden" type="button">
+          <span id="ability-badge" class="ability-dot"></span>
+          <span id="ability-text">Tap mid-air: Battle Cry</span>
+        </button>
+        <div id="aim-hint" class="aim-hint">Drag slingshot to aim · Release to launch</div>
+      </footer>
+
+      <!-- Title Overlay -->
+      <section id="overlay-title" class="modal-backdrop">
+        <div class="title-card">
+          <div class="title-eyebrow">THREE.JS + RAPIER 3D PHYSICS</div>
+          <h1 class="game-title">FEATHER FURY 3D</h1>
+          <p class="game-tagline">Pull the wooden slingshot, unleash mid-air bird powers, and topple the pig fortresses.</p>
+          <div class="level-picker" id="title-level-picker">
+            <button type="button" class="level-chip active" data-level="0">1 · Sunlit Outpost</button>
+            <button type="button" class="level-chip" data-level="1">2 · Twin Watchtowers</button>
+            <button type="button" class="level-chip" data-level="2">3 · King Pig's Citadel</button>
+          </div>
+          <button id="btn-play" class="primary-cta" type="button">Launch Siege</button>
+          <div class="controls-legend">
+            <span>Drag Slingshot: Aim &amp; Fire</span>
+            <span>Click / Space: Mid-Air Power</span>
+            <span>V: Overview · R: Retry</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Result Overlay (Victory / Defeat) -->
+      <section id="overlay-result" class="modal-backdrop hidden">
+        <div class="result-card">
+          <div id="result-eyebrow" class="result-eyebrow">STAGE CLEARED</div>
+          <h2 id="result-title" class="result-title">Victory!</h2>
+          <div id="result-stars" class="result-stars" aria-hidden="true">
+            <span class="big-star">★</span>
+            <span class="big-star">★</span>
+            <span class="big-star">★</span>
+          </div>
+          <div class="result-score-box">
+            <span class="result-score-label">FINAL SCORE</span>
+            <strong id="result-score">0</strong>
+            <span id="result-subnote" class="result-subnote"></span>
+          </div>
+          <div class="result-actions">
+            <button id="btn-result-retry" class="secondary-cta" type="button">Replay</button>
+            <button id="btn-result-next" class="primary-cta" type="button">Next Level</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
